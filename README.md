@@ -165,51 +165,51 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 
 ## 🔓 Upgrade to PRO
 
-| Функция | 🆓 Free | 🛡️ PRO |
+| Feature | 🆓 Free | 🛡️ PRO |
 |---------|:-------:|:-------:|
-| 🤖 Блокировка ботов по User-Agent | ✅ | ✅ |
-| 🚫 Блокировка HTTP/1.0 сканеров | ✅ | ✅ |
-| 🔍 Проверка подозрительных заголовков | ✅ | ✅ |
-| 🛡️ Брутфорс-защита (wp-login, XML-RPC) | ✅ | ✅ |
-| 📁 Скрытие системных файлов WordPress | ✅ | ✅ |
-| ⏱️ Rate Limiting (флуд-контроль) | ✅ | ✅ |
-| ✅ Белый список IP (ручной + авто) | ✅ | ✅ |
-| 📧 Email-уведомления об атаках | ✅ | ✅ |
-| 🗑️ Автоматическая очистка логов | ✅ | ✅ |
-| 📊 Виджет безопасности в админке | ✅ | ✅ |
-| 🔒 Принудительный HTTPS | ✅ | ✅ |
-| 🧪 Автоматический тест защиты (17 тестов) | ✅ | ✅ |
-| 🤖 Защита от AI-скрапинга | ✅ | ✅ |
-| 🛡️ XSS и скрытые файлы | ✅ | ✅ |
-| 🔗 Проверка Referer | ✅ | ✅ |
-| 🚫 404 Detection (сканеры уязвимостей) | ✅ | ✅ |
+| 🤖 Bot Blocking by User-Agent | ✅ | ✅ |
+| 🚫 HTTP/1.0 Scanner Blocking | ✅ | ✅ |
+| 🔍 Suspicious Headers Check | ✅ | ✅ |
+| 🛡️ Brute Force Protection (wp-login, XML-RPC) | ✅ | ✅ |
+| 📁 WordPress System Files Hiding | ✅ | ✅ |
+| ⏱️ Rate Limiting (flood control) | ✅ | ✅ |
+| ✅ IP Whitelist (manual + auto) | ✅ | ✅ |
+| 📧 Email Attack Notifications | ✅ | ✅ |
+| 🗑️ Auto Log Cleanup | ✅ | ✅ |
+| 📊 Admin Security Widget | ✅ | ✅ |
+| 🔒 Force HTTPS | ✅ | ✅ |
+| 🧪 Automated Security Test (17 tests) | ✅ | ✅ |
+| 🤖 AI Scraping Protection | ✅ | ✅ |
+| 🛡️ XSS & Hidden Files Protection | ✅ | ✅ |
+| 🔗 Referer Check | ✅ | ✅ |
+| 🚫 404 Detection (vulnerability scanners) | ✅ | ✅ |
 | 🔵 URL Firewall | ✅ | ✅ |
-| 🚫 User-Agent чёрный список | ✅ | ✅ |
-| 📋 Лента событий (аудит) | ✅ | ✅ |
+| 🚫 User-Agent Blacklist | ✅ | ✅ |
+| 📋 Event Feed (audit log) | ✅ | ✅ |
 | 🔒 Secure Cookies | ✅ | ✅ |
 | 🛡️ Content Security Policy (CSP) | ✅ | ✅ |
-| **🔓 PRO-функции** | | |
-| 🧠 Поведенческий анализ посетителей | ❌ | ✅ |
-| ☁️ Cloudflare Turnstile (умная капча) | ❌ | ✅ |
-| 🔐 Двухфакторная аутентификация (2FA) | ❌ | ✅ |
-| 🛡️ DDoS-защита (продвинутая) | ❌ | ✅ |
-| 🌍 Гео-блокировка по странам | ❌ | ✅ |
-| 📝 Защита контента от копирования | ❌ | ✅ |
-| 📊 Мониторинг целостности файлов | ❌ | ✅ |
-| 🔍 Сканер вредоносного кода | ❌ | ✅ |
-| 🚫 Расширенная защита от SQL-инъекций | ❌ | ✅ |
-| 🛡️ WAF — защита от взлома через запросы | ❌ | ✅ |
-| 📤 Защита загрузок файлов | ❌ | ✅ |
-| 📧 Еженедельный отчёт безопасности | ❌ | ✅ |
-| 🔌 REST API Rate Limiting | ❌ | ✅ |
-| 💾 Защита файловой системы | ❌ | ✅ |
-| 🕷️ Блокировка SEO-краулеров | ❌ | ✅ |
-| 📧 Антиспам (комментарии, регистрации) | ❌ | ✅ |
-| 🌐 Pulse Sync — глобальная сеть угроз | ❌ | ✅ |
+| 🔌 REST API Rate Limiting | ✅ | ✅ |
+| **🔓 PRO Features** | | |
+| 🧠 Visitor Behavioral Analysis | ❌ | ✅ |
+| ☁️ Cloudflare Turnstile (smart captcha) | ❌ | ✅ |
+| 🔐 Two-Factor Authentication (2FA) | ❌ | ✅ |
+| 🛡️ DDoS Protection (Advanced) | ❌ | ✅ |
+| 🌍 Geo-Blocking by Country | ❌ | ✅ |
+| 📝 Content Copy Protection | ❌ | ✅ |
+| 📊 File Integrity Monitoring | ❌ | ✅ |
+| 🔍 Malware Scanner | ❌ | ✅ |
+| 🚫 Advanced SQL Injection Protection | ❌ | ✅ |
+| 🛡️ WAF — Request Exploit Protection | ❌ | ✅ |
+| 📤 File Upload Protection | ❌ | ✅ |
+| 📧 Weekly Security Report | ❌ | ✅ |
+| 💾 File System Protection | ❌ | ✅ |
+| 🕷️ SEO Crawler Blocking | ❌ | ✅ |
+| 📧 Anti-Spam (comments, registrations) | ❌ | ✅ |
+| 🌐 Pulse Sync — Global Threat Network | ❌ | ✅ |
 | 👻 Ghost IP Protection | ❌ | ✅ |
-| 🔒 Security Admin PIN (защита настроек) | ❌ | ✅ |
-| 🧬 Проверка целостности ядра WordPress | ❌ | ✅ |
-| 🛡️ Threat Intelligence (глобальная база угроз) | ❌ | ✅ |
+| 🔒 Security Admin PIN (settings lock) | ❌ | ✅ |
+| 🧬 WordPress Core Integrity Check | ❌ | ✅ |
+| 🛡️ Threat Intelligence (global threat database) | ❌ | ✅ |
 
 **[View PRO plans & pricing](https://cyberpulse-security.com/#pricing)** — from $10/month.
 
