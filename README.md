@@ -2,7 +2,7 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.0-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
+[![Download](https://img.shields.io/badge/download-v5.9.2.1-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
 [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse)
 [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net)
@@ -32,6 +32,7 @@
 - 🌍 **Datacenter Detection** — compact table built from live BGP announcements (38,353 prefixes), so rented servers are reliably identified as hosting
 - 🎯 **Accurate Network Lookup** — "most specific prefix wins" rule, one-pass search window (0.3 ms per lookup)
 - 🧱 **SQL Injection Detection** — URLs and form data scanned for `UNION SELECT`, stacked queries, time-based blind payloads, hex literals, `LOAD_FILE`, `INTO OUTFILE` — in the same pass as XSS
+- 🛡️ **Security Headers** — `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `X-XSS-Protection`, and CSP with `X-Frame-Options`; each independently switchable, with an option to keep them in `.htaccess` after deactivation
 - 🛡️ **Custom Static 403 Page** — beautifully styled block page for server-level blocks
 - ✂️ **File Editor Lock** — disables the built-in plugin/theme PHP editors (`DISALLOW_FILE_EDIT`, on by default), hiding both editor screens
 - ⏱️ **REST API Rate Limiting** — 60 req/min for guests, 300 for logged-in users; whitelisted addresses, administrators and the server are exempt
@@ -57,6 +58,13 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 ---
 
 ## 📊 Changelog
+
+### 5.9.2.1 — Maintenance & Interface Polish
+
+* 🔧 **Maintenance and interface polish.**
+* 🎨 **Empty logs** now use an icon for their subject instead of a generic bubble.
+* 🛡️ **Security headers** gain five switches (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `X-XSS-Protection`) and an option to keep them in `.htaccess` after deactivation.
+* 💾 **Saving** no longer reloads the page, and an unsaved-changes bar offers **Save** or **Discard**.
 
 ### 5.9.2.0 — Challenge Bypass Fix, SQLi Detection, REST Rate Limiting & New Languages
 
@@ -188,6 +196,8 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 📋 Event Feed (audit log) | ✅ | ✅ |
 | 🔒 Secure Cookies | ✅ | ✅ |
 | 🛡️ Content Security Policy (CSP) | ✅ | ✅ |
+| 🛡️ Security Headers (HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) | ✅ | ✅ |
+| ✂️ File Editor Lock (`DISALLOW_FILE_EDIT`) | ✅ | ✅ |
 | 🔌 REST API Rate Limiting | ✅ | ✅ |
 | **🔓 PRO Features** | | |
 | 🧠 Visitor Behavioral Analysis | ❌ | ✅ |
