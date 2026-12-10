@@ -2,54 +2,78 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.2-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
+[![Download](https://img.shields.io/badge/download-v5.9.2.4-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
 [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse)
 [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net)
 [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org)
 [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-translations)
 
-**Author:** [gataurus](https://github.com/gataurus)  
-**Plugin Page:** [WordPress.org/plugins/cyberpulse](https://wordpress.org/plugins/cyberpulse)  
-**Official Website:** [cyberpulse-security.com](https://cyberpulse-security.com/)  
+**Author:** [gataurus](https://github.com/gataurus)
+**Plugin Page:** [WordPress.org/plugins/cyberpulse](https://wordpress.org/plugins/cyberpulse)
+**Official Website:** [cyberpulse-security.com](https://cyberpulse-security.com/)
 **PRO Version:** [Upgrade to PRO](https://cyberpulse-security.com/#pricing)
+
+> **Current builds:** FREE `5.9.2.2` · PRO `5.9.2.4`
 
 ---
 
 ## 🚀 Features
 
-- 🤖 **AI Scraping Protection** — blocks GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider
+### Core protection (FREE)
+
+- 🤖 **AI Scraping Protection** — blocks GPTBot, ClaudeBot, PerplexityBot, CCBot, Bytespider, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Qwen, Ernie, DeepSeek and KimiBot
 - 🛡️ **Server-level `.htaccess` Protection** — optional (opt-in) blocking of sensitive files and AI bots directly at the Apache/LiteSpeed level
 - 🕵️ **Multi-Layer Bot Detection** — 20+ independent checks, including outdated browsers and Mac+Chrome antidetect detection
-- ⚖️ **Weighted Bot Score with Challenge Band** — weak signals together lead to a proof-of-work check instead of an outright ban; the challenge now escalates (base difficulty 5 hex zeroes, up to 7 on repeat rounds)
-- 🔐 **Brute Force Protection** — automatic permanent /24 subnet ban
+- ⚖️ **Weighted Bot Score with Challenge Band** — weak signals together lead to a proof-of-work check instead of an outright ban; the challenge escalates (base difficulty 5 hex zeroes, up to 7 on repeat rounds)
+- 🔒 **Brute Force Protection** — automatic permanent /24 subnet ban
 - 🗄️ **Reliable Temporary Blocks** — stored in a dedicated database table (one row per block), so simultaneous blocks can never overwrite each other; mirrored to the option for rollback safety
-- 🔒 **Force HTTPS** — automatic 301 redirect with proxy-loop protection
+- 🔐 **Force HTTPS** — automatic 301 redirect with proxy-loop protection
 - ⏱️ **Smart Rate Limiting** — 100 req / 10 min absolute flood threshold; datacenter addresses limited to 30 req / 10 min
 - 🚀 **Lightweight 403 Blocks** — HEAD requests, empty User-Agents and CLI scanners get a plain 403 under 1 KB instead of the full branded block page
 - ⚡ **Faster Edge Sync** — new or lifted temporary blocks schedule a sync within 30–60 seconds instead of waiting for the 5-minute maintenance run
-- 🗺️ **Offline Country Lookups** — bundled country table (252,603 prefixes) resolves visitor addresses locally, no third-party API call per request
-- 🌍 **Datacenter Detection** — compact table built from live BGP announcements (38,353 prefixes), so rented servers are reliably identified as hosting
+- 🌍 **Offline Country Lookups** — bundled country table (252,603 prefixes) resolves visitor addresses locally, no third-party API call per request
+- 🏢 **Datacenter Detection** — compact table built from live BGP announcements (38,353 prefixes), so rented servers are reliably identified as hosting
 - 🎯 **Accurate Network Lookup** — "most specific prefix wins" rule, one-pass search window (0.3 ms per lookup)
-- 🧱 **SQL Injection Detection** — URLs and form data scanned for `UNION SELECT`, stacked queries, time-based blind payloads, hex literals, `LOAD_FILE`, `INTO OUTFILE` — in the same pass as XSS
+- 🧨 **SQL Injection Detection** — URLs and form data scanned for `UNION SELECT`, stacked queries, time-based blind payloads, hex literals, `LOAD_FILE`, `INTO OUTFILE` — in the same pass as XSS
 - 🛡️ **Security Headers** — `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `X-XSS-Protection`, and CSP with `X-Frame-Options`; each independently switchable, with an option to keep them in `.htaccess` after deactivation
 - 🛡️ **Custom Static 403 Page** — beautifully styled block page for server-level blocks
 - ✂️ **File Editor Lock** — disables the built-in plugin/theme PHP editors (`DISALLOW_FILE_EDIT`, on by default), hiding both editor screens
 - ⏱️ **REST API Rate Limiting** — 60 req/min for guests, 300 for logged-in users; whitelisted addresses, administrators and the server are exempt
-- 👤 **User-Agent Statistics Toggle** — the per-UA counters can now be switched off, with a dedicated card on the Protection tab
-- 📊 **Real-Time Dashboard** — hourly attack histogram, security score
-- 🌍 **13 Interface Languages** — auto-detection (RU, EN, DE, FR, IT, ES, PT, NL, PL, TR, ZH, JA, KO)
-- 🎨 **Dark & Light Theme** — CyberPulse Daylight for daytime work
+- 🧮 **User-Agent Statistics Toggle** — the per-UA counters can be switched off, with a dedicated card on the Protection tab
+- 📊 **Real-Time Dashboard** — hourly attack histogram, security score, threat level, top country
+- 🌐 **13 Interface Languages** — auto-detection (RU, EN, DE, FR, IT, ES, PT, NL, PL, TR, ZH, JA, KO)
+- 🌗 **Dark & Light Theme** — CyberPulse Daylight for daytime work
 - 📝 **Event Audit Log** — logins, settings changes, plugin activation
 - 📧 **Email Attack Alerts**
 - 🔍 **404 Scanner Detection** — auto-blocking
 - 🧹 **Auto Log Cleanup**
+- ✅ **IP Whitelist** — manual + automatic server and search-engine detection
+- 🚫 **User-Agent Blacklist** with statistics
+- 🧪 **Automated Security Test** — 17 self-checks with a progress bar and per-check verdicts
+
+### 🎨 Interface & UX
+
+The admin panel was rebuilt to keep the original hacker aesthetic while feeling genuinely premium:
+
+- 🛡️ **Shield ECG heartbeat** — a two-layer SVG cardiogram in the header: the trace stays continuously visible while a soft green light pulse travels left-to-right along it
+- 🎚️ **Tactile toggle switches** — every Settings checkbox is now a proper switch, with a subtle accent rim on cards whose protection is enabled
+- 🎯 **Radial Security Score gauge** — the grade sits inside a circular progress ring that recalculates live after saving, no reload
+- 📊 **Interactive 24-hour histogram** — hourly columns with tooltips, peak highlighting and the current hour marked
+- 🖥️ **Interactive log console** — one-click filter chips (Total / Brute Force / User-Agent / Referer / 404), click-to-copy IP pills, and a fully localized empty-search state in all 13 languages
+- 📐 **Table symmetry** — headers and action columns aligned, centred `Actions`, no clipped buttons, no mid-word ellipsis on reasons; live row search in TOP Offenders and Manual Whitelist
+- 🪟 **Themed confirmation modal** — replaces native `confirm()` dialogs for blocks, unblocks and list resets
+- 💾 **Floppy-disk icon** on every Save button
+- 🐞 **Fixed:** the bottom Save button no longer scrolls the page up to the top button on first click
+- 📱 **Mobile-ready** — wide protection tables scroll horizontally inside their card instead of collapsing into one-letter-wide vertical columns; every input and select fits a 375 px screen
+- ☀️ **Light theme polish** — uniform, calm card elevation and a soft sticky-bar shadow instead of heavy black drop shadows
+- 🎨 **Thematic section icons** in Settings — mail for notifications, server rack for `.htaccess`, lock for login, chip for AI scraping, radar for scanner detection, bolt for flood/DDoS
 
 Full feature list: [wordpress.org/plugins/cyberpulse](https://wordpress.org/plugins/cyberpulse)
 
 ---
 
-## 📥 Download
+## ⬇️ Download
 
 **[Download latest release](https://github.com/gataurus/cyberpulse/releases/latest)**
 
@@ -57,50 +81,113 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 
 ---
 
+## 🧩 PRO Features in Detail
+
+| # | Feature | What it does |
+|---|---------|--------------|
+| 1 | 🧠 **Visitor Behavioral Analysis** | Heuristic scoring of on-site behaviour: page speed, URL sequences, GET/POST ratios. Catches bots that present a perfect User-Agent but behave unnaturally. Threshold configurable. |
+| 2 | ☁️ **Cloudflare Turnstile** | Smart "human or bot" check. No captcha for ~90% of real visitors. Free up to 1,000,000 checks/month — no domain transfer, no DNS change. |
+| 3 | 🔐 **Two-Factor Authentication (2FA)** | Google Authenticator, Authy, Microsoft Authenticator, plus email fallback codes. A stolen password alone is useless. |
+| 4 | 🌍 **Geo-Blocking** | Block or allow by country from a 195-country database, with blacklist/whitelist modes and optional redirect. |
+| 5 | 📝 **Content Copy Protection** | Disables text selection, right-click, hotkeys (Ctrl+C/U/S, F12), image dragging and iframe embedding; optional auto source link on copy. |
+| 6 | 📧 **Weekly Security Report** | Automated weekly summary to the administrator: attack count, top offenders, statistics. Configurable day and time. |
+| 7 | 🔍 **Malware Scanner** | Daily scan of PHP, JS, INC and TXT files for eval-injections, base64 decoders and hidden files. Whitelist and exclusion folders; "This is safe" for false positives. |
+| 8 | 🛡️ **DDoS Protection & Anti-Slowloris** | Three layers of Layer-7 protection with configurable thresholds, slow-connection blocking and automatic subnet bans. |
+| 9 | 🛡️ **Threat Intelligence** | Global malicious IP database from two sources (blocklist.de, Tor exit nodes), auto-updating, with a built-in fallback list. |
+| 10 | 📊 **File Integrity Monitoring** | Critical WordPress files checked every 6 hours with email alerts and a change history in the panel. |
+| 11 | 🌐 **Pulse Sync — global threat network** | Collective immunity: when any CyberPulse PRO site blocks a malicious IP, every other site blocks it within 15 minutes. A block fires only after 2+ sites confirm the attack. |
+| 12 | 👻 **Ghost IP Protection** | Rejects addresses with no Autonomous System Number and no reverse DNS. Known networks (AWS, Google Cloud, Cloudflare) are auto-whitelisted to avoid false positives. |
+| 13 | 🕷️ **SEO Crawler Blocking** | Blocks Ahrefs, Semrush, Moz, DataForSEO, Screaming Frog and vulnerability scanners at the `.htaccess` level — before PHP loads. Flexible allowlist. |
+| 14 | 📧 **Anti-Spam** | Multi-layer comment and registration protection: honeypot, submission speed, link limits, spam words, forbidden names, disposable emails, Spamhaus DNSBL, 5-comments-per-10-minutes per IP. |
+| 15 | 🛡️ **WAF — request-level protection** | Inspects URLs, GET/POST parameters and JSON/XML bodies before WordPress handles them. Blocks path traversal, LFI, XSS and dangerous PHP function calls — a stopgap while a vulnerable plugin waits for an update. |
+| 16 | 📤 **File Upload Protection** | Blocks dangerous and double extensions, MIME mismatches and malicious SVG payloads, preventing shell uploads through forms and the media library. |
+| 17 | 🔒 **Security Admin PIN** | Locks the plugin settings and, optionally, plugin/theme/user management. Stored as a bcrypt hash; five wrong attempts cost a 15-minute wait; recoverable with a `wp-config.php` constant. |
+| 18 | 🧬 **WordPress Core File Integrity** | Every core file compared against official checksums (~1,500 files, cached for a day). Changed and missing files are listed with expected vs actual hash and can be repaired from the official release. |
+| 19 | 🔐 **Session Theft Protection** | Every login is bound to the browser family and network it came from. A stolen cookie stops working from another device: the session is revoked instantly, the event is logged and emailed. A browser update or a new mobile cell tower does not sign the owner out. |
+| 20 | 🧯 **Component Risk Scanner & Quarantine Vault** | Every installed plugin and theme is checked against WordPress.org release metadata — removed from the directory, abandoned, or behind the current version. Suspicious files can be isolated in a protected quarantine vault without breaking the site, and restored in one click. |
+| 21 | ✅ **Email Unblock Link & Email 2FA** | The 403 block page offers a one-time unblock link (valid 30 minutes, sent only to registered users, bound to the requesting IP). Six-digit email codes provide a second factor for anyone who does not use an authenticator app. |
+| 22 | ☁️ **Cloudflare Edge Sync, AbuseIPDB & IP/ASN Inspector** | Blocked subnets are pushed straight to the Cloudflare perimeter; AbuseIPDB reputation checks catch known-bad hosts; a built-in offline IP/ASN inspector resolves country and operator from 252,603 prefixes without a single external request. Includes honeypot trap URLs and instant bans for forbidden usernames. |
+
+---
+
 ## 📊 Changelog
 
-### 5.9.2.2 — Refined Interface & UX Polish
+### 5.9.2.4 — PRO: Refined Interface, Session Guard & Network Integrations
 
-* 🎨 **Refined Interface & UX Polish:**
-* 🛡️ **Shield ECG Heartbeat:** Two-layer SVG cardiogram where the baseline remains continuously visible while a bright pulse travels smoothly left-to-right across the trace.
-* 🎛️ **Custom Toggle Switches:** Native checkboxes across the Settings panel are now styled as tactile switches with subtle active-card border highlights.
-* 📊 **Radial Security Score Gauge & Interactive 24h Histogram:** Added a circular progress ring around the security grade (with live AJAX recalculation on save) and hourly block tooltips.
-* 🔍 **Interactive Log Console:** Added one-click quick-filter chips (Total, Brute Force, User-Agent, Referer, 404), click-to-copy IP pills, and full localisation for empty search states across all 13 languages.
-* 🧩 **Table Symmetry & Live Search:** Aligned column headers and action buttons across all protection tables (Page Tracking, Permaban, TOP Offenders, User-Agent, Temporary Blocks, Brute Force, Manual Whitelist, Bot Detection), added live row filtering for TOP Offenders and Manual Whitelist, replaced native browser `confirm()` prompts with a themed confirmation modal, and updated Save buttons with a classic floppy-disk icon.
+* 🎨 **Refined Interface & UX Polish (PRO):**
+* 🛡️ **Shield ECG Heartbeat** — two-layer SVG cardiogram: the baseline stays continuously visible while a soft green light pulse travels smoothly left-to-right across the trace. Tuned to a muted `#4df082` at `1.7px` so it reads as a highlight inside the line, not a white bead on top of it.
+* 🎚️ **Custom Toggle Switches** — native checkboxes across the Settings and File Security panels are styled as tactile switches, with a subtle accent rim on cards whose protection is enabled.
+* 🎯 **Radial Security Score Gauge & Interactive 24h Histogram** — a circular progress ring around the grade (recalculated live over AJAX after saving) and hourly block tooltips.
+* 🖥️ **Interactive Log Console** — one-click quick-filter chips (Total, Brute Force, User-Agent, Referer, 404), click-to-copy IP pills, and full localisation for empty search states across all 13 languages.
+* 📐 **Table Symmetry & Live Search** — aligned column headers and action buttons across all protection tables (Page Tracking, Permaban, TOP Offenders, User-Agent, Temporary Blocks, Brute Force, Manual Whitelist, Bot Detection), live row filtering for TOP Offenders and Manual Whitelist, a themed confirmation modal replacing native `confirm()`, and a classic floppy-disk icon on every Save button.
+* 🐞 **Fixed: the bottom Save button jumped to the top one.** A leftover `onsubmit="window.location.hash='tab-settings'"` re-anchored the page on the first save; it is gone, and the pressed button is now remembered so the spinner appears on the button that was actually clicked.
+* 🐞 **Fixed: temporary blocks could lose their reason.** An empty reason written by a second code path overwrote a stored one; `ON DUPLICATE KEY UPDATE` now keeps the existing value, and rows with a missing reason fall back to the TOP Offenders list and today's log.
+* 📱 **Mobile fixes** — wide protection tables scroll horizontally inside their card instead of collapsing into one-letter-wide columns; selects and inputs stay inside a 375 px screen.
+* ☀️ **Light theme polish** — uniform card elevation and a soft sticky-bar shadow instead of heavy black drop shadows.
+* 🎨 **Thematic Settings icons** — mail, server rack, lock, chip, radar and bolt replace the generic repeating shield.
+
+* 🆕 **New PRO capabilities:**
+* 🔐 **Session Theft Protection** — logins bound to browser and network fingerprint; stolen cookies are revoked instantly with a logged, emailed alert.
+* 🧯 **Component Risk Scanner & Quarantine Vault** — plugins and themes checked against WordPress.org release metadata, with a one-click protected quarantine.
+* ✅ **Email Unblock Link & Email 2FA** — a 30-minute one-time unblock link on the 403 page, plus six-digit email codes as a second factor.
+* ☁️ **Cloudflare Edge Sync, AbuseIPDB & IP/ASN Inspector** — perimeter push, reputation lookups and an offline 252,603-prefix IP/ASN inspector.
+
+### 5.9.2.3 — PRO: Perimeter Hardening, Malware Scanner & Diagnostics
+
+* 🛡️ **Perimeter hardening** — four opt-in defences, all off by default: **Geo-Challenge** (challenge instead of blocking, humans pass and get a 24-hour pass), **Login Country Protection** (login page and XML-RPC limited to your own countries while the public site stays open), **Banned usernames** (immediate permanent block before the password is hashed; existing accounts never blocked), and **Honeypot trap URLs** (paths nobody has a reason to request, banned on first touch, optionally listed in `robots.txt`).
+* 🧹 **Malware Scanner and Quarantine Vault** — official checksums from `downloads.wordpress.org` so a file matching its published MD5 is not reported for containing `eval()`; backdoor detection for executables under `wp-content/uploads/`; a Quarantine Vault with Restore and Delete that refuses core, root config and active-theme files; 16 signatures, up from 8 (WP-VCD, FilesMan/WSO/b374k/c99, `chr()` chains, `preg_replace /e`, admin-creating shells).
+* 🛡️ **WAF and security headers** — signatures extended (traversal, LFI and wrappers, XSS, RCE, object injection, XXE, SSRF), WAF Excluded URLs for payment callbacks, a Dry-Run mode that records what it would block, browser hardening headers, and a Report-Only switch for the CSP.
+* 🔍 **Diagnostics and integrations** — IP & ASN Inspector (country, operator, reverse DNS, block state, crawler identity, all offline), proxy and server health card, Trusted Proxy presets for Cloudflare/Fastly/QUIC.cloud/Sucuri, Cloudflare Edge Firewall sync and optional AbuseIPDB reputation checks.
+* ⚙️ **Code structure** — five subsystems moved out of the 19,200-line core into their own modules; no public helper changed name or signature.
+* 🎨 **Settings tab rework** — sticky submenu with per-section chips, Protection profiles (Light / Balanced / Strict), a protection summary, prioritised recommendations, inline field validation, and AJAX saving with no reload and no scroll jump.
+* 🔐 **Security headers can outlive the plugin** — an option writes them into `.htaccess`, where they keep working after deactivation; while those rules are present PHP stops sending the same fields, so nothing is duplicated.
+
+### 5.9.2.2 — FREE: Refined Interface & UX Polish
+
+* 🎨 **Refined Interface & UX Polish (FREE):**
+* 🛡️ **Shield ECG Heartbeat** — two-layer SVG cardiogram where the baseline remains continuously visible while a soft pulse travels smoothly left-to-right across the trace.
+* 🎚️ **Custom Toggle Switches** — native checkboxes across the Settings panel are styled as tactile switches with subtle active-card border highlights.
+* 🎯 **Radial Security Score Gauge & Interactive 24h Histogram** — a circular progress ring around the security grade (with live AJAX recalculation on save) and hourly block tooltips.
+* 🖥️ **Interactive Log Console** — one-click quick-filter chips (Total, Brute Force, User-Agent, Referer, 404), click-to-copy IP pills, and full localisation for empty search states across all 13 languages.
+* 📐 **Table Symmetry & Live Search** — aligned column headers and action buttons across all protection tables (Page Tracking, Permaban, TOP Offenders, User-Agent, Temporary Blocks, Brute Force, Manual Whitelist, Bot Detection), live row filtering for TOP Offenders and Manual Whitelist, a themed confirmation modal replacing native `confirm()`, and a classic floppy-disk icon on every Save button.
+* 🐞 **Fixed: the bottom Save button jumped to the top one** — the stale `onsubmit` hash write was removed and the pressed button is remembered.
+* 🐞 **Fixed: temporary blocks could lose their reason** — `cybersec_add_temp_block()` now passes the reason through, and `ON DUPLICATE KEY UPDATE` never overwrites a stored reason with an empty one.
+* 📱 **Mobile fixes** — wide tables scroll horizontally inside their card instead of collapsing into one-letter-wide columns.
+* ☀️ **Light theme polish** — uniform card elevation and a soft sticky-bar shadow.
 
 ### 5.9.2.1 — Maintenance & Interface Polish
 
-* 🔧 **Maintenance and interface polish.**
+* 🧩 **Maintenance and interface polish.**
 * 🎨 **Empty logs** now use an icon for their subject instead of a generic bubble.
 * 🛡️ **Security headers** gain five switches (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `X-XSS-Protection`) and an option to keep them in `.htaccess` after deactivation.
 * 💾 **Saving** no longer reloads the page, and an unsaved-changes bar offers **Save** or **Discard**.
 
 ### 5.9.2.0 — Challenge Bypass Fix, SQLi Detection, REST Rate Limiting & New Languages
 
-* 🔐 **Fixed: the block page could be used to walk around the firewall.** The 403 page carries a proof-of-work challenge, and passing it was treated as proof of good faith: the address got a 24-hour auto-whitelist entry — which the `.htaccess` generator also turned into an edge exemption — plus a 24-hour transient that skipped every check in the firewall. A scraper could solve the challenge once and then browse unmolested for a day, and repeat that per address. The reward is now split by what a challenge can and cannot lift:
+* 🔒 **Fixed: the block page could be used to walk around the firewall.** The 403 page carries a proof-of-work challenge, and passing it was treated as proof of good faith: the address got a 24-hour auto-whitelist entry — which the `.htaccess` generator also turned into an edge exemption — plus a 24-hour transient that skipped every check in the firewall. A scraper could solve the challenge once and then browse unmolested for a day, and repeat that per address. The reward is now split by what a challenge can and cannot lift:
   * **Not lifted:** a permanent ban, an active temporary block, a blacklisted User-Agent, an AI-crawler signature, hidden-file probing (`.env`, `.git`, `wp-config`), XSS and automated-tool signatures. Those are recorded evidence, and solving a challenge no longer erases them. A solved challenge also no longer clears a temporary block, so the punishment ladder cannot be walked out of through the block page.
   * **Lifted, once, for a short window:** only the weighted score band that produced the challenge page — the case the flow was built for, a real visitor whose connection looks like a datacenter.
   * A challenge no longer writes a whitelist entry at all, so it can no longer reach the `.htaccess` allow list. The exemption is a 15-minute transient, gated by `cybersec_human_grace_is_safe()`, which refuses it whenever any of the conditions above is true. Administrators unlocking a visitor from the emailed link are unaffected and still get their entry.
 * ⚖️ **The challenge now escalates instead of costing the same every time.** The base difficulty rose from 4 to 5 hexadecimal zeroes (≈65k → ≈1M hashes), and an address that keeps coming back for a new challenge pays more on each round after the second (up to 7). The first two are deliberately unescalated: one challenge is the normal experience for a legitimate visitor behind a corporate VPN or a shared mobile address, and punishing that would recreate the false positives the challenge band exists to prevent.
-* 🧱 **New: SQL injection detection.** Request URLs and form data are checked for SQL injection syntax — `UNION SELECT`, `SELECT … FROM`, stacked queries, time-based blind payloads (`SLEEP`, `BENCHMARK`, `WAITFOR DELAY`), hex literals, `LOAD_FILE` and `INTO OUTFILE` — in the same pass that already scanned for XSS, so both arrive through the same door and are checked together. Values are skipped unless they carry SQL punctuation, which keeps ordinary prose and passwords free of false positives; a match is logged with the signature that fired rather than a generic label.
+* 🧨 **New: SQL injection detection.** Request URLs and form data are checked for SQL injection syntax — `UNION SELECT`, `SELECT … FROM`, stacked queries, time-based blind payloads (`SLEEP`, `BENCHMARK`, `WAITFOR DELAY`), hex literals, `LOAD_FILE` and `INTO OUTFILE` — in the same pass that already scanned for XSS, so both arrive through the same door and are checked together. Values are skipped unless they carry SQL punctuation, which keeps ordinary prose and passwords free of false positives; a match is logged with the signature that fired rather than a generic label.
 * ✂️ **New: the built-in file editor can be turned off.** The plugin and theme PHP editors are a direct route from a hijacked administrator session to code execution, and an edit leaves no trace in the security log. The plugin now sets `DISALLOW_FILE_EDIT` (on by default) and hides both editor screens. A `DISALLOW_FILE_EDIT` already defined in `wp-config.php` is respected, and the setting can be switched off.
-* 👤 **User-Agent statistics can now be switched off.** The per-User-Agent counters behind the "User-Agent: Blocking and Statistics" table were always collected, with no way to stop them or to see that they were being written at all. They now have their own card on the Protection tab, so a site that does not use the table can stop the writes, and the panel shows the current state. The table is capped at the 1,000 most frequent entries either way.
+* 🧮 **User-Agent statistics can now be switched off.** The per-User-Agent counters behind the "User-Agent: Blocking and Statistics" table were always collected, with no way to stop them or to see that they were being written at all. They now have their own card on the Protection tab, so a site that does not use the table can stop the writes, and the panel shows the current state. The table is capped at the 1,000 most frequent entries either way.
 * ⏱️ **New: REST API rate limiting.** The batch endpoint had a limiter, but every other route was unlimited — `/wp-json/wp/v2/posts?per_page=100&offset=…` could be walked page by page to mirror an entire site, and the API was the cheaper door than the HTML pages, which were already rate-limited. Guests are now limited to 60 requests per minute and logged-in users to 300. The block editor and the mobile apps stay well inside those numbers; a mirroring script does not. Whitelisted addresses, administrators and the server are exempt, and the limiter throttles rather than bans, so a legitimate integration that briefly exceeds the limit is not locked out.
 * 🌍 **New languages:** Turkish, Dutch, and Polish added — bringing the total to 13 supported languages.
 
 ### 5.9.1.9 — Crawler 403 Fix, Bundled Geo/DC Tables & Network Lookup Fix
 
 * 🤖 **Fixed:** verified search engines could be blocked with 403. A crawler sends no `Accept-Language` header, and the browser check treated that as a bot signature, so a genuine Googlebot or YandexBot could be refused. A declared crawler identity is now recognised as a legitimate client. Whether the address really belongs to that crawler is still verified against its network, so a forged User-Agent gains nothing.
-* 🗺️ **Country lookups no longer need the network.** The free build used to ask a third-party API for every country it displayed. It now ships the same bundled country table the PRO build uses (252,603 prefixes), so a visitor's address is resolved locally and is only sent to a geolocation provider when it is not in the table.
-* 🌍 **Datacenter detection now covers real hosting address space.** The plugin used to rely on a hand-written list of 256 prefixes, which recognised only 0.2% of Amazon AWS, 0% of Oracle Cloud, 0% of Cloudflare and 2.7% of Microsoft Azure addresses. It now ships a compact table built from live BGP announcements (38,353 prefixes), so a rented server is identified as one.
+* 🌍 **Country lookups no longer need the network.** The free build used to ask a third-party API for every country it displayed. It now ships the same bundled country table the PRO build uses (252,603 prefixes), so a visitor's address is resolved locally and is only sent to a geolocation provider when it is not in the table.
+* 🏢 **Datacenter detection now covers real hosting address space.** The plugin used to rely on a hand-written list of 256 prefixes, which recognised only 0.2% of Amazon AWS, 0% of Oracle Cloud, 0% of Cloudflare and 2.7% of Microsoft Azure addresses. It now ships a compact table built from live BGP announcements (38,353 prefixes), so a rented server is identified as one.
 * 🎯 **Fixed a wrong answer in the network lookup.** BGP prefixes nest — a /21 can contain a /24 owned by a different operator. The search could return the enclosing network instead of the specific one, and could miss an enclosing network entirely when it sat far back in the table. It now applies the same "most specific prefix wins" rule a router uses, and reads the search window in one pass (9× faster: 0.3 ms per lookup).
-* 🔄 **The Chrome version floor is derived, not hardcoded.** The old fixed value (130) silently stops matching as Chrome advances, which let scrapers advertising a newer version through while flagging fewer and fewer real browsers. The floor now follows the actual release cadence and stays correct without maintenance.
+* 🌐 **The Chrome version floor is derived, not hardcoded.** The old fixed value (130) silently stops matching as Chrome advances, which let scrapers advertising a newer version through while flagging fewer and fewer real browsers. The floor now follows the actual release cadence and stays correct without maintenance.
 * 🛡️ **Self-healing block table.** If the temporary-block table disappears (migration, partial restore, host move), the cached "table exists" verdict now resets instead of repeating a database error on every request.
 * 🧹 **Cleaner uninstall.** Now also removes the highest-permaban marker and the seen-version flag, so a reinstall does not inherit state that hides the first alert or the upgrade notice.
 
 ---
 
-## 🔓 Upgrade to PRO
+## ⬆️ Upgrade to PRO
 
 | Feature | 🆓 Free | 🛡️ PRO |
 |---------|:-------:|:-------:|
@@ -112,12 +199,14 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | ⏱️ Rate Limiting (flood control) | ✅ | ✅ |
 | ✅ IP Whitelist (manual + auto) | ✅ | ✅ |
 | 📧 Email Attack Notifications | ✅ | ✅ |
-| 🗑️ Auto Log Cleanup | ✅ | ✅ |
+| 🧹 Auto Log Cleanup | ✅ | ✅ |
 | 📊 Admin Security Widget | ✅ | ✅ |
-| 🔒 Force HTTPS | ✅ | ✅ |
+| 🔐 Force HTTPS | ✅ | ✅ |
 | 🧪 Automated Security Test (17 tests) | ✅ | ✅ |
 | 🤖 AI Scraping Protection | ✅ | ✅ |
 | 🛡️ XSS & Hidden Files Protection | ✅ | ✅ |
+| 🧨 SQL Injection Detection | ✅ | ✅ |
+| 🛡️ Server-level `.htaccess` Protection | ✅ | ✅ |
 | 🔗 Referer Check | ✅ | ✅ |
 | 🚫 404 Detection (vulnerability scanners) | ✅ | ✅ |
 | 🔵 URL Firewall | ✅ | ✅ |
@@ -128,6 +217,9 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 🛡️ Security Headers (HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) | ✅ | ✅ |
 | ✂️ File Editor Lock (`DISALLOW_FILE_EDIT`) | ✅ | ✅ |
 | 🔌 REST API Rate Limiting | ✅ | ✅ |
+| 🌗 Dark & Light Theme | ✅ | ✅ |
+| 🌐 13 Interface Languages | ✅ | ✅ |
+| 🎨 Refined Interface & UX (toggles, radial gauge, log chips, mobile tables) | ✅ | ✅ |
 | **🔓 PRO Features** | | |
 | 🧠 Visitor Behavioral Analysis | ❌ | ✅ |
 | ☁️ Cloudflare Turnstile (smart captcha) | ❌ | ✅ |
@@ -137,7 +229,6 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 📝 Content Copy Protection | ❌ | ✅ |
 | 📊 File Integrity Monitoring | ❌ | ✅ |
 | 🔍 Malware Scanner | ❌ | ✅ |
-| 🚫 Advanced SQL Injection Protection | ❌ | ✅ |
 | 🛡️ WAF — Request Exploit Protection | ❌ | ✅ |
 | 📤 File Upload Protection | ❌ | ✅ |
 | 📧 Weekly Security Report | ❌ | ✅ |
@@ -149,6 +240,12 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 🔒 Security Admin PIN (settings lock) | ❌ | ✅ |
 | 🧬 WordPress Core Integrity Check | ❌ | ✅ |
 | 🛡️ Threat Intelligence (global threat database) | ❌ | ✅ |
+| 🔐 Session Theft Protection (browser + network binding) | ❌ | ✅ |
+| 🧯 Component Risk Scanner & Quarantine Vault | ❌ | ✅ |
+| ✅ Email Unblock Link & Email 2FA | ❌ | ✅ |
+| ☁️ Cloudflare Edge Sync & AbuseIPDB Reputation | ❌ | ✅ |
+| 🛰️ Offline IP & ASN Inspector (252,603 prefixes) | ❌ | ✅ |
+| 🪤 Honeypot Trap URLs & Banned Usernames | ❌ | ✅ |
 
 **[View PRO plans & pricing](https://cyberpulse-security.com/#pricing)** — from $10/month.
 
@@ -157,10 +254,14 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 ## 🌐 Official Website
 
 Visit **[cyberpulse-security.com](https://cyberpulse-security.com/)** for:
-- 📊 Full Free vs PRO comparison table
+
+- 📊 Full Free vs PRO comparison table with live filters
 - 💰 Pricing plans in multiple currencies
 - ❓ FAQ and documentation
 - 📧 Support contact
+- 🌍 13 localized versions (RU, EN, DE, FR, IT, ES, PT, NL, PL, TR, ZH, JA, KO)
+
+The website now documents the same four PRO capabilities listed above — Session Theft Protection, Component Risk Scanner & Quarantine Vault, Email Unblock Link & Email 2FA, and Cloudflare Edge Sync / AbuseIPDB / IP-ASN Inspector — with matching cards and comparison-table rows in every language.
 
 ---
 
