@@ -246,7 +246,7 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | ✅ Email Unblock Link & Email 2FA | ❌ | ✅ |
 | ☁️ Cloudflare Edge Sync & AbuseIPDB Reputation | ❌ | ✅ |
 | 🛰️ Offline IP & ASN Inspector (252,603 prefixes) | ❌ | ✅ |
-| 🪤 Honeypot Trap URLs & Banned Usernames | ❌ | ✅ |
+| 🍯 Honeypot Trap URLs & Banned Usernames | ❌ | ✅ |
 
 **[View PRO plans & pricing](https://cyberpulse-security.com/#pricing)** — from $10/month.
 
