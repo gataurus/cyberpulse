@@ -2,7 +2,7 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.3-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
+[![Download](https://img.shields.io/badge/download-v5.9.2.4-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
 [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse)
 [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net)
@@ -35,10 +35,18 @@
 - 🎯 **Accurate Network Lookup** — "most specific prefix wins" rule, one-pass search window (0.3 ms per lookup)
 - 🧨 **SQL Injection Detection** — URLs and form data scanned for `UNION SELECT`, stacked queries, time-based blind payloads, hex literals, `LOAD_FILE`, `INTO OUTFILE` — in the same pass as XSS
 - 🛡️ **Security Headers** — `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`, `X-XSS-Protection`, and CSP with `X-Frame-Options`; each independently switchable, with an option to keep them in `.htaccess` after deactivation
+- 🛡️ **CSP Report-Only Mode** — test CSP policies without blocking page resources; included in the Security Score calculation
 - 🛡️ **Custom Static 403 Page** — beautifully styled block page for server-level blocks
 - ✂️ **File Editor Lock** — disables the built-in plugin/theme PHP editors (`DISALLOW_FILE_EDIT`, on by default), hiding both editor screens
 - ⏱️ **REST API Rate Limiting** — 60 req/min for guests, 300 for logged-in users; whitelisted addresses, administrators and the server are exempt
 - 🧮 **User-Agent Statistics Toggle** — the per-UA counters can be switched off, with a dedicated card on the Protection tab
+- 🔐 **Banned Usernames** — instant 1st-attempt block for forbidden login names (`admin`, `root`, `test`, etc.), while real existing accounts are never blocked
+- 🕵️ **oEmbed Author Privacy** — strips `author_name` / `author_url` from oEmbed discovery responses when REST API user protection is enabled
+- 📧 **Emergency Administrator Email Unblock** — administrators who accidentally trigger a block can request a signed, single-use 30-minute unblock link sent to their administrator email from the 403 challenge screen
+- 📦 **1-Click JSON Configuration Export & Import** — full JSON backup and restore for plugin settings, bot detection switches, and manual whitelists
+- 🎛️ **Settings UX Strip & 1-Click Protection Profiles** — live protection progress bar (`N/M protections enabled`), prioritized clickable recommendations with score weights, 1-click profiles (**Soft / Moderate / Strict**), and a sticky section navigation bar; applying a profile updates inputs and switches in place without reloading the page
+- 🤖 **Expanded AI & RAG Extractor Signatures** — `JinaBot`, `FirecrawlAgent`, `Crawl4AI`, `Spider-Cloud`, `Novellum`, `Poseidon Research`, `Scrapfly`, `Brightbot` and other modern AI extraction agents; virtual `robots.txt` appends `Disallow: /` rules, `X-Robots-Tag: noai, noimageai` is sent, and automated headless browsers (`navigator.webdriver` / Playwright / Puppeteer) are detected on the 403 Proof-of-Work challenge
+- 🔗 **Fixed-Window Referer Velocity Counters** — 1-minute, 5-minute, and per-page no-referer counters tracked through `cybersec_rate_window_hit()` instead of resetting the transient TTL on every request, preventing false blocks during continuous navigation
 - 📊 **Real-Time Dashboard** — hourly attack histogram, security score, threat level, top country
 - 🌐 **13 Interface Languages** — auto-detection (RU, EN, DE, FR, IT, ES, PT, NL, PL, TR, ZH, JA, KO)
 - 🌗 **Dark & Light Theme** — CyberPulse Daylight for daytime work
@@ -54,6 +62,7 @@
 
 The admin panel keeps the original hacker aesthetic while feeling genuinely premium:
 
+- 🎛️ **Settings UX Strip** — live protection progress bar, prioritized clickable recommendations, 1-click protection profiles (Soft / Moderate / Strict), and a sticky section navigation bar at the top of the Settings tab
 - 🛡️ **Shield ECG heartbeat** — a two-layer SVG cardiogram in the header: the trace stays continuously visible while a soft green light pulse travels left-to-right along it
 - 🎚️ **Tactile toggle switches** — every Settings checkbox is now a proper switch, with a subtle accent rim on cards whose protection is enabled
 - 🎯 **Radial Security Score gauge** — the grade sits inside a circular progress ring that recalculates live after saving, no reload
@@ -109,6 +118,16 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 ---
 
 ## 📊 Changelog
+
+### 5.9.2.4 — Settings UX Strip, 1-Click Profiles, CSP Report-Only & Security Hardening
+
+- 🎛️ **Settings UX Strip, 1-Click Protection Profiles & Section Bar** — added a live protection progress bar (`N/M protections enabled`), prioritized clickable recommendations with score weights, 1-click protection profiles (**Soft / Moderate / Strict**), and a sticky section navigation bar at the top of the Settings tab. Applying a profile now updates the visible settings inputs and switches in place, refreshes the protection summary, and shows a confirmation toast without reloading the page.
+- 🛡️ **CSP Report-Only Mode & Security Score Integration** — added a `Content-Security-Policy-Report-Only` testing toggle so administrators can test CSP policies without blocking page resources, and included CSP in the Security Score calculation.
+- 🔐 **Banned Usernames & oEmbed Author Privacy** — added instant 1st-attempt blocking for forbidden login names (e.g., `admin`, `root`, `test`, while never blocking real existing accounts) and stripped `author_name` / `author_url` from oEmbed discovery responses when REST API user protection is enabled.
+- 📧 **Emergency Administrator Email Unblock on 403 Page** — site administrators who accidentally trigger a block can now request a signed, single-use 30-minute unblock link sent directly to their administrator email from the 403 challenge screen.
+- 📦 **1-Click JSON Configuration Export & Import** — added full JSON backup and restore for plugin settings, bot detection switches, and manual whitelists.
+- 🔗 **Fixed-Window Referer Velocity Counters** — `cybersec_safe_referer_check()` now tracks 1-minute, 5-minute, and per-page no-referer counters through `cybersec_rate_window_hit()` instead of resetting the transient TTL on every request, preventing false blocks when a legitimate visitor continuously navigates tracked pages for more than 5 minutes.
+- 🤖 **Expanded AI & RAG Extractor Signatures + `robots.txt` / `noai, noimageai` Directives** — added `JinaBot`, `FirecrawlAgent`, `Crawl4AI`, `Spider-Cloud`, `Novellum`, `Poseidon Research`, `Scrapfly`, `Brightbot`, and other modern AI extraction agents; when AI bot blocking is enabled, CyberPulse now also appends `Disallow: /` rules to virtual `robots.txt`, sends `X-Robots-Tag: noai, noimageai`, and detects automated headless browsers (`navigator.webdriver` / Playwright / Puppeteer) on the 403 Proof-of-Work challenge.
 
 ### 5.9.2.3 — Perimeter Hardening, Malware Scanner & Diagnostics
 
@@ -191,9 +210,14 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 📋 Event Feed (audit log) | ✅ | ✅ |
 | 🔒 Secure Cookies | ✅ | ✅ |
 | 🛡️ Content Security Policy (CSP) | ✅ | ✅ |
+| 🛡️ CSP Report-Only Mode | ✅ | ✅ |
 | 🛡️ Security Headers (HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) | ✅ | ✅ |
 | ✂️ File Editor Lock (`DISALLOW_FILE_EDIT`) | ✅ | ✅ |
 | 🔌 REST API Rate Limiting | ✅ | ✅ |
+| 🔐 Banned Usernames | ✅ | ✅ |
+| 📧 Emergency Admin Email Unblock | ✅ | ✅ |
+| 📦 1-Click JSON Export & Import | ✅ | ✅ |
+| 🎛️ 1-Click Protection Profiles (Soft / Moderate / Strict) | ✅ | ✅ |
 | 🌗 Dark & Light Theme | ✅ | ✅ |
 | 🌐 13 Interface Languages | ✅ | ✅ |
 | 🎨 Refined Interface & UX (toggles, radial gauge, log chips, mobile tables) | ✅ | ✅ |
