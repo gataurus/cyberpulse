@@ -2,17 +2,7 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.6-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest)
-
-[![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse)
-
-[![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE)
-
-[![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net)
-
-[![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org)
-
-[![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
+[![Download](https://img.shields.io/badge/download-v5.9.2.6-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest) [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse) [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net) [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org) [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
 
 **Author:** [gataurus](https://github.com/gataurus)
 
@@ -193,6 +183,10 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 21 | ✅ **Email Unblock Link & Email 2FA** | The 403 block page offers a one-time unblock link (valid 30 minutes, sent only to registered users, bound to the requesting IP). Six-digit email codes provide a second factor for anyone who does not use an authenticator app. |
 
 | 22 | ☁️ **Cloudflare Edge Sync, AbuseIPDB & IP/ASN Inspector** | Blocked subnets are pushed straight to the Cloudflare perimeter; AbuseIPDB reputation checks catch known-bad hosts; a built-in offline IP/ASN inspector resolves country and operator from 252,603 prefixes without a single external request. Includes honeypot trap URLs and instant bans for forbidden usernames. |
+
+| 23 | 🕸️ **XML Parser Detection** | A client claiming a browser User-Agent requests the sitemap or feed directly, without a Referer. A real browser reaches these files only via a link and always sends it — the contradiction between the claimed User-Agent and the observed behaviour is the parser signature. Search engines are exempt from this requirement on four independent grounds: a declared crawler User-Agent, a published crawler network, a crawler verified by PTR/ASN, or a present Referer. Logging only by default: every match is recorded and nothing is rejected until you decide. |
+
+| 24 | 👥 **Distributed Scraper Farms** | A hundred different addresses sharing the same fingerprint on a single file is a farm, not visitors. A per-IP limit cannot see this: each address sends exactly one request. Requests are aggregated by fingerprint (User-Agent + sitemap file group) in a sliding window, and crossing the threshold writes a `DISTRIBUTED` entry to the log. The threshold and window are configurable: by default — 3 different addresses in 10 minutes. |
 
 ---
 
