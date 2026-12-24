@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://ps.w.org/cyberpulse/assets/banner-1544x500.png" alt="CyberPulse Security — WordPress Security &amp; Bot Protection" width="100%">
+</p>
+
 # 🛡️ CyberPulse Security — WordPress Security & Bot Protection
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
