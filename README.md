@@ -6,7 +6,7 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.6-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest) [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse) [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net) [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org) [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
+[![Download](https://img.shields.io/badge/download-v5.9.2.8-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest) [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse) [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net) [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org) [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
 
 **Author:** [gataurus](https://github.com/gataurus)
 
@@ -29,7 +29,7 @@
 - 🔒 **Brute Force Protection** — automatic permanent /24 subnet ban
 - 🗄️ **Reliable Temporary Blocks** — stored in a dedicated database table (one row per block), so simultaneous blocks can never overwrite each other; mirrored to the option for rollback safety
 - 🔐 **Force HTTPS** — automatic 301 redirect with proxy-loop protection
-- ⏱️ **Smart Rate Limiting** — 100 req / 10 min absolute flood threshold; datacenter addresses limited to 30 req / 10 min
+- ⏱️ **Smart Rate Limiting** — configurable global limit (default 45 req/min), with instant permaban escalation for severe bursts (`>= 2×` limit) or repeat offenders
 - 🚀 **Lightweight 403 Blocks** — HEAD requests, empty User-Agents and CLI scanners get a plain 403 under 1 KB instead of the full branded block page
 - ⚡ **Faster Edge Sync** — new or lifted temporary blocks schedule a sync within 30–60 seconds instead of waiting for the 5-minute maintenance run
 - 🌍 **Offline Country Lookups** — bundled country table (252,603 prefixes) resolves visitor addresses locally, no third-party API call per request
@@ -59,6 +59,7 @@
 - ✅ **IP Whitelist** — manual + automatic server and search-engine detection
 - 🚫 **User-Agent Blacklist** with statistics
 - 🧪 **Automated Security Test** — 17 self-checks with a progress bar and per-check verdicts
+- 🧩 **Accurate Protection Badges** — status pills report the real module state through `cybersec_module_is_on()`, with a `cybersec_module_can_run` filter so a module can be vetoed without editing the template
 
 ### 🎨 Interface & UX
 
@@ -123,9 +124,19 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 
 ## 📊 Changelog
 
+### 5.9.2.8 — Leaner Refusals & Compressed 403 Page
+
+- 📉 **Improved: a refusal costs 13 bytes instead of a full challenge page.** Only a User-Agent that names a real browser gets the HTML page; every other client — declared crawlers, automation libraries, requests without a User-Agent — receives a bare 403.
+- 🗜️ **Improved: the generated 403 page is compressed in `.htaccess`.** Roughly 22 MB of static refusals per day become about 3 MB on hosts with `mod_deflate`, and the rule is ignored where the module is absent.
+
+### 5.9.2.7 — IPv6 Country Table & Searchable Page Log
+
+- 🌍 **Improved: the bundled country table can now answer for IPv6.** The table format gained a second section for IPv6 records while the IPv4 section kept its offset and record size.
+- 🎛️ **Improved: the tracked-pages log is searchable.** Type an address or a User-Agent fragment and the list narrows to matching entries.
+
 ### 5.9.2.6 — Accurate Protection Badges & Locale Sync Completion
 
-- 🧩 **Protection badges now report the real module state, not the saved checkbox.** Status pills read the stored option directly ("what did the admin tick") rather than "is the site protected". The 13 setting-driven pills now go through one function, `cybersec_module_is_on()` — the single place a future condition belongs, including via the new `cybersec_module_can_run` filter, so a module can be vetoed without editing the template and badges follow automatically. Three pills were left alone: WordPress file editing depends on `DISALLOW_FILE_EDIT`, and the header and `.htaccess` pills depend on local computed state — none is a single setting.
+- 🧩 **Protection badges now report the real module state, not the saved checkbox.** Status pills read the stored option directly ("what did the admin tick") rather than "is the site protected". No condition stands between setting and engine today, but once one appears (unsupported server feature, missing PHP extension, licence gate) every badge becomes a lie — the option stays 1 while the engine returns early. The PRO build had exactly that defect: 17 cards showed "Enabled" for modules whose engine had given up. The 13 setting-driven pills now go through one function, `cybersec_module_is_on()` — the single place a future condition belongs, including via the new `cybersec_module_can_run` filter, so a module can be vetoed without editing the template and badges follow automatically. Three pills were left alone: WordPress file editing depends on `DISALLOW_FILE_EDIT`, and the header and `.htaccess` pills depend on local computed state — none is a single setting.
 - 🌍 **Fixed: a language switch did not take effect until a manual page reload.** `cybersec_translate()` kept the resolved locale in a `static $locale_cache`, so `cybersec_locale_reset()` — which only clears the `$GLOBALS['cybersec_locale_memo']` the resolver actually uses — had no effect on it. The translator now re-reads the memoized-in-a-global locale on each call, which restores the per-string cost to a single `isset()` while making the reset actually work.
 - 🐞 **Fixed: the "Retry" label of a failed save was always English.** `cyberpulse-admin.js` asks for `t('retry', 'Retry')` in both the floating save bar and the native buttons, but the key was never declared in the localised `cybersecAdmin.i18n` object — so the fallback showed up inside an otherwise fully translated panel. The key is now localised, and a `Retry` entry (translated for all 13 locales) was added to the dictionaries.
 - 🧹 **Completed the uninstall cron cleanup list.** `uninstall.php` cleared most of the plugin's scheduled events but left `cybersec_htaccess_fast_sync` and `cyberpulse_pulse_sync_event` queued, so WP-Cron kept firing hooks into a plugin that no longer existed. Both are cleared now.
@@ -244,6 +255,7 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 🌗 Dark & Light Theme | ✅ | ✅ |
 | 🌐 13 Interface Languages | ✅ | ✅ |
 | 🎨 Refined Interface & UX (toggles, radial gauge, log chips, mobile tables) | ✅ | ✅ |
+| 🧩 Accurate Protection Badges (`cybersec_module_is_on()`) | ✅ | ✅ |
 | **🔓 PRO Features** | | |
 | 🧠 Visitor Behavioral Analysis | ❌ | ✅ |
 | ☁️ Cloudflare Turnstile (smart captcha) | ❌ | ✅ |
