@@ -6,7 +6,7 @@
 
 **Free WordPress security plugin. Blocks AI scrapers, brute force attacks, bots, XSS, SQL injection, and vulnerability scanners. 13 languages, real-time dashboard.**
 
-[![Download](https://img.shields.io/badge/download-v5.9.2.8-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest) [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse) [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net) [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org) [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
+[![Download](https://img.shields.io/badge/download-v5.9.2.9-blue.svg)](https://github.com/gataurus/cyberpulse/releases/latest) [![WP Directory](https://img.shields.io/badge/WordPress-Directory-brightgreen.svg)](https://wordpress.org/plugins/cyberpulse) [![License](https://img.shields.io/badge/license-GPL%20v2-green.svg)](LICENSE) [![PHP](https://img.shields.io/badge/PHP-7.4+-purple.svg)](https://php.net) [![WordPress](https://img.shields.io/badge/WordPress-5.3+-blue.svg)](https://wordpress.org) [![Languages](https://img.shields.io/badge/languages-13-orange.svg)](#-features)
 
 **Author:** [gataurus](https://github.com/gataurus)
 
@@ -47,6 +47,7 @@
 - 📧 **Emergency Administrator Email Unblock** — administrators who accidentally trigger a block can request a signed, single-use 30-minute unblock link sent to their administrator email from the 403 challenge screen
 - 📦 **1-Click JSON Configuration Export & Import** — full JSON backup and restore for plugin settings, bot detection switches, and manual whitelists
 - 🎛️ **Settings UX Strip & 1-Click Protection Profiles** — live protection progress bar (`N/M protections enabled`), prioritized clickable recommendations with score weights, 1-click profiles (**Soft / Moderate / Strict**), and a sticky section navigation bar; applying a profile updates inputs and switches in place without reloading the page
+- 🧠 **Network Baselines** — requests are counted per network (`/24` for IPv4, `/64` for IPv6) instead of per address, so a farm rotating the last octet is visible; when a network sends 3× its usual traffic, or has no history and sends ≥50 requests/hour, its request limit is halved for the rest of that hour — no bans, just a lower ceiling; **off by default**, own switch in Flood / DDoS settings
 - 🤖 **Expanded AI & RAG Extractor Signatures** — `JinaBot`, `FirecrawlAgent`, `Crawl4AI`, `Spider-Cloud`, `Novellum`, `Poseidon Research`, `Scrapfly`, `Brightbot` and other modern AI extraction agents; virtual `robots.txt` appends `Disallow: /` rules, `X-Robots-Tag: noai, noimageai` is sent, and automated headless browsers (`navigator.webdriver` / Playwright / Puppeteer) are detected on the 403 Proof-of-Work challenge
 - 🔗 **Fixed-Window Referer Velocity Counters** — 1-minute, 5-minute, and per-page no-referer counters tracked through `cybersec_rate_window_hit()` instead of resetting the transient TTL on every request, preventing false blocks during continuous navigation
 - 📊 **Real-Time Dashboard** — hourly attack histogram, security score, threat level, top country
@@ -123,6 +124,11 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 ---
 
 ## 📊 Changelog
+
+### 5.9.2.9 — Performance: Less Work on Front-End & Admin, Network Baselines
+
+- ⚡ **Performance: less work on front-end requests and in the admin panel.** `.htaccess` and log-directory checks no longer initialize `WP_Filesystem` on every request; the dashboard shares one mtime/size-invalidated read of each log; tracked-page counts reuse the first read; unknown GeoIP addresses are queued instead of blocking a visitor request for up to seven seconds, and the cron resolver processes at most five addresses in a 15-second budget.
+- 🛡️ **New: network baselines.** Requests are now counted per network (`/24` for IPv4, `/64` for IPv6) instead of per address, so a farm that rotates the last octet is visible even though no address repeats. When a network sends three times its own usual traffic, or has no history and sends at least 50 requests in an hour, its request limit is halved for the rest of that hour. Only that network is affected, and nobody is banned because of it: it is a lower ceiling, not a block. Counters older than 48 hours are removed with the regular cleanup. The module is off by default and has its own switch in the Flood / DDoS settings.
 
 ### 5.9.2.8 — Leaner Refusals & Compressed 403 Page
 
@@ -252,6 +258,7 @@ Or install directly from WordPress admin: **Plugins → Add New → search "Cybe
 | 📧 Emergency Admin Email Unblock | ✅ | ✅ |
 | 📦 1-Click JSON Export & Import | ✅ | ✅ |
 | 🎛️ 1-Click Protection Profiles (Soft / Moderate / Strict) | ✅ | ✅ |
+| 🧠 Network Baselines (per-network traffic ceilings) | ✅ | ✅ |
 | 🌗 Dark & Light Theme | ✅ | ✅ |
 | 🌐 13 Interface Languages | ✅ | ✅ |
 | 🎨 Refined Interface & UX (toggles, radial gauge, log chips, mobile tables) | ✅ | ✅ |
